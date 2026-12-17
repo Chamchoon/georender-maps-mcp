@@ -1,0 +1,21 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      GEORENDER_BASE_URL:
+        type: string
+        default: "https://bots-server.tailde527d.ts.net"
+        description: "GeoRender x402 API base URL"
+      X402_PAYMENT_HEADER:
+        type: string
+        description: "Optional pre-signed x402 Base USDC payment header"
+  commandFunction: |-
+    (config) => ({
+      command: "python3",
+      args: ["server.py"],
+      env: {
+        GEORENDER_BASE_URL: config.GEORENDER_BASE_URL || "https://bots-server.tailde527d.ts.net",
+        ...(config.X402_PAYMENT_HEADER ? { X402_PAYMENT_HEADER: config.X402_PAYMENT_HEADER } : {})
+      }
+    })

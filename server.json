@@ -1,0 +1,29 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "io.github.Chamchoon/georender-maps-mcp",
+  "description": "Agent-native 1080p 30fps broadcast, commercial & historical (1493-2026) animated map MP4 engine with 6 terrains, 3D globe dives, True-Size country lifting, Voronoi empire shatter, SDF annexations, and top-down ships/tanks/jets paid per clip via x402 Base USDC.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/Chamchoon/georender-maps-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://bots-server.tailde527d.ts.net",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "georender-maps-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "GEORENDER_BASE_URL",
+          "description": "GeoRender x402 API base URL",
+          "default": "https://bots-server.tailde527d.ts.net",
+          "isRequired": false
+        }
+      ]
+    }
+  ]
+}
