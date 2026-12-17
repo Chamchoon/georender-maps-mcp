@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-mcp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install package
+        run: pip install --no-cache-dir .
+      - name: Verify MCP server tools and schemas
+        run: |
+          python - <<'PY'
+          import asyncio, server
+          tools = asyncio.run(server.mcp.list_tools())
+          names = sorted(t.name for t in tools)
+          print("MCP Tools:", names)
+          assert len(names) == 7, f"Expected 7 tools, got {names}"
+          for t in tools:
+              assert t.description and len(t.description) > 40, f"Weak description on {t.name}"
+              assert t.annotations is not None, f"Missing annotations on {t.name}"
+          print("ALL MCP SCHEMA CHECKS PASSED")
+          PY
+      - name: Verify Docker build
+        run: docker build -t georender-maps-mcp:ci .
